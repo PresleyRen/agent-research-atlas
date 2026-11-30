@@ -7,6 +7,12 @@ description: "Build and update a persistent bilingual research atlas; synthesize
 
 Turn an Agent research question into a traceable cycle of exploration, hypothesis, experiment and revised understanding. Preserve local research history. Support Chinese and English sources, queries and outputs; default to the user's language.
 
+Use this research objective throughout topic selection and execution:
+
+> 我们的目标不是找到一个没人做过的题目，而是找到一个真实存在、值得解决、有充分数据支持、能够通过实验验证，并且具备实质性科学贡献的问题。
+
+Select for an evidenced problem, useful knowledge and a feasible discriminating test. Treat prior work as a possible foundation for replication and improvement. Let valid results revise or reject the proposed contribution; do not require the data to confirm it.
+
 ## Begin with the existing project
 
 1. Identify the user-authorized project directory. Read its applicable instructions and resource constraints. Keep research data inside this project, never inside the installed skill or a public distribution repository.

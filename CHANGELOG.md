@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Make the evidence-first research objective explicit: select real, worthwhile, data-supported and experimentally testable problems with substantive contributions; allow valid results to revise or reject the proposed contribution.
+- Clarify replication and targeted replacement of an existing method as a valid route, subject to source verification, comparable controls and a stated contribution.
+- Distinguish hand-authored truth tables and perfect-oracle diagnostics from evidence of practical failure frequency or deployable method performance, while preserving their legitimate use as scoped logical counterexamples.
+
 ## 1.3.1 — 2026-10-24
 
 - Connect real-source discovery, citation export, immutable proposal/review packets, measurement gates, actual retrieval experiments and evidence-based follow-up through a bounded resumable session.

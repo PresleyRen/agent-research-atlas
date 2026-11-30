@@ -52,6 +52,8 @@ Restore the latest explicit decision and its evidence before announcing the next
 
 When topic choice is genuinely open, compare a small portfolio (usually 2–3 substantive candidates) using the same fields: source passage and actual operation, practical need and its evidence, residual question, executable change or empirical contrast, available data and label meaning, strongest ordinary control, resource uncertainty, and the next decision-changing check. Parallel reading can reduce serial dead ends; it does not authorize parallel training or require subagents. Once one candidate is selected, concentrate implementation there and retain at most one useful backup. Do not reopen a stopped claim without changed evidence or conditions.
 
+For an extension of existing work, verify the reported limitation and inspect the available data, labels and code. Reproduce the relevant baseline when feasible, then replace or change the operation implicated in that limitation while preserving comparable information, budgets and evaluation. Compare with the original method and the strongest simple alternative. State the substantive knowledge or capability gained; neither prior work's existence nor a replacement module alone decides the contribution.
+
 A missing ablation is a question, not automatically a standalone paper. Ask what important implementation choice or understanding would change under either outcome. Inspect the exact training and inference paths: removing an offline encoder or training-only loss does not establish lower deployment latency. For an empirical contribution, distinguish a useful, generalizable boundary from a small difference on one dataset. Failure of one cheap variant is not failure of the field.
 
 Before infrastructure work, name the unresolved scientific or execution risk it will resolve and its bounded deliverable. Reuse existing data and scoring contracts; avoid building a new runner, atlas or generic benchmark merely to demonstrate activity. Resource substitutions must preserve the mechanism under test or narrow the claim explicitly.
@@ -156,6 +158,8 @@ Before marking a direction testable, check:
 - explicit falsification and pivot rule.
 
 A plausible idea with unsuitable data remains grounded/proposed, not testable. If the data can only establish association, do not write a causal research question.
+
+Separate a diagnostic construction from empirical evidence. A hand-authored truth table or a toy policy given true state or perfect checking may expose a logical inconsistency under its stated assumptions. It does not establish the real problem's prevalence, a deployable method's effectiveness, or whether a scientific contribution remains. Record oracle information and assumed costs explicitly; obtain observations from the target data and valid controls before making an empirical verdict. A logical counterexample can refute its precise universal proposition, but it cannot substitute for a study of practical importance or method performance.
 
 ## 7. Supervisor decision contract
 
