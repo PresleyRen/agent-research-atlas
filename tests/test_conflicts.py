@@ -15,7 +15,7 @@ class ConflictTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix='atlas-conflict-')
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
 
     def cli(self, script, *args, expected=0):
         result = subprocess.run([sys.executable, str(SCRIPTS / script), '--root', str(self.root), *args],

@@ -88,6 +88,14 @@ This is not part of limitations.'''
             self.assertEqual(record['extraction_method'],'supplied_text_excerpt')
             self.assertNotEqual(record['sha256'],'00000000000000000000000000000000')
 
+    def test_local_receipt_from_relative_project_root(self):
+        with tempfile.TemporaryDirectory(dir=".") as td:
+            root = Path(td).resolve().relative_to(Path.cwd().resolve())
+            (root / "note.txt").write_text("Synthetic excerpt")
+            self.assertEqual(c.read_paper_pages("note.txt", root)["source"], "note.txt")
+            with self.assertRaises(c.ResearchError):
+                c.read_paper_pages("../note.txt", root)
+
     def test_fulltext_claim_cannot_be_forged_from_short_excerpt(self):
         p={'paper_id':'p','title':'Found in the middle','doi':'10.18653/v1/2024.findings-acl.890','url':'https://aclanthology.org/2024.findings-acl.890/'}
         phrase='extra O(K) model forward passes'

@@ -38,7 +38,7 @@ class IntegrationReviewTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="atlas-integration-review-")
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
         self.atlas = ATLAS.Atlas(self.root)
 
     def initialize(self):

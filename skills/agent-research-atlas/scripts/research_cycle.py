@@ -209,6 +209,7 @@ def read_paper_pages(source, root=None):
                 'extraction_method':'pdftotext -raw','extraction_environment':extraction_environment(),'pages':pages,
                 'read_depth':'fulltext_extracted','fetched_at':result['fetched_at']}
     if root is None:raise ResearchError('root required for local files')
+    root=safe_root(root)
     p=within(root,source)
     if not p.is_file():raise ResearchError('missing local source')
     raw=p.read_bytes()

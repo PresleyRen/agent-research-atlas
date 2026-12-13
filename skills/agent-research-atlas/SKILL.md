@@ -1,6 +1,6 @@
 ---
 name: agent-research-atlas
-description: "Build and update a persistent bilingual research atlas; synthesize surveys and original papers, mine and verify paper-level gaps, run an evidence-grounded Supervisor–Scientist–Critic loop, assess feasibility, design falsifiable experiments and benchmarks, maintain manuscript-ready citation evidence, retain negative results, draft and polish evidence-backed papers, design scientific figures, and resolve reviewer concerns. Use for 科研选题、综述梳理、研究地图、查新、意图识别、路由、文档检索、RAG、实验设计、Benchmark、论文写作润色、审稿回复、科研绘图, or continuing an existing research project."
+description: "Build or resume a persistent Agent research map and its evidence-linked experiments. 用于研究地图、跨轮查新与假设追踪、实验回溯、保留失败记录和恢复研究会话。Use for project continuity across papers, proposals and benchmarks. A one-off edit, journal lookup or standalone proposal review needs no atlas."
 ---
 
 # Agent Research Atlas
@@ -14,6 +14,8 @@ Use this research objective throughout topic selection and execution:
 Select for an evidenced problem, useful knowledge and a feasible discriminating test. Treat prior work as a possible foundation for replication and improvement. Let valid results revise or reject the proposed contribution; do not require the data to confirm it.
 
 ## Begin with the existing project
+
+For a read-only status check, inspect the existing map and report the latest evidence, stopped directions and next decision. Skip initialization, adoption and new runs. For a connected session, use the [session commands](references/live-research-execution.md) only when the project uses that format and the requested action needs them.
 
 1. Identify the user-authorized project directory. Read its applicable instructions and resource constraints. Keep research data inside this project, never inside the installed skill or a public distribution repository.
 2. Run `python <SKILL>/scripts/atlas.py --root <PROJECT> discover`. Inspect the scope and truncation flag. Read existing maps, literature notes, experiments and failed directions relevant to the task. Do not assume an unsearched directory is empty.
@@ -164,6 +166,6 @@ For short updates, focus on changes and implications. For deep exploration, deli
 
 ## Connected execution sessions
 
-For a real multi-round project, use `scripts/research_session.py` with the existing project root. Execute discovery, original-text reading and citations; prepare a proposal packet; obtain separate Critic and Supervisor assessments bound to that packet; decide; execute the matching measurement runner; then actually follow `SEARCH_MORE` with `search-more` before revising the proposal. Preserve negative decisions and every revision. Use `status` to validate evidence before resuming. See `references/live-research-execution.md` for command/schema details.
+For a connected, authorized multi-round run, use `scripts/research_session.py` with the existing project root. Execute discovery, original-text reading and citations; prepare a proposal packet; obtain separate Critic and Supervisor assessments bound to that packet; decide; execute the matching measurement runner; then actually follow `SEARCH_MORE` with `search-more` before revising the proposal. Preserve negative decisions and every revision. Use `status` to validate evidence before resuming. See `references/live-research-execution.md` for command/schema details.
 
 The host supplies scientific reasoning and genuinely separate review contexts. Never fill multiple reviewer identities with one silently recycled judgment. Source metadata, limitation candidates, code test success and a positive point estimate cannot establish an unresolved gap or scientific superiority. The bundled runner evaluates retrieval relevance, not Agent planning, generation or positional attention.

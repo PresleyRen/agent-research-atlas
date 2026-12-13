@@ -23,7 +23,7 @@ class ExperimentRecordTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="atlas-experiment-test-")
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name) / "project"
+        self.root = Path(self.temp.name).resolve() / "project"
         self.root.mkdir()
         (self.root / "examples").mkdir()
         shutil.copyfile(REPO / "examples/tiny_agent_experiment.py",
