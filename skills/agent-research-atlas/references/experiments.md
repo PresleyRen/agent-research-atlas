@@ -28,7 +28,21 @@ The example requires `examples/tiny_agent_experiment.py` in the selected project
 
 `plan` validates and writes a new `plan.json`. It never replaces an existing experiment directory. A plan can be edited manually before its first freeze. After freeze, any byte change, including formatting, makes subsequent execution and validation fail. Preserve the old experiment and create a new experiment ID when revising a frozen design. Carry forward the reason for that revision and any already observed results.
 
-`run --seed N` accepts only a seed in the frozen plan. It replaces the literal `{seed}` substring in argv elements; no other interpolation or variable expansion occurs. The command executes with `shell=False` and no inherited stdin. Raw stdout and stderr go to separate files; neither is automatically interpreted as a measurement. No generated draft, inferred score, or model prediction is represented as an observed result.
+`run --seed N` accepts only a seed in the frozen plan. It replaces the literal `{seed}` substring in argv elements; no other interpolation or variable expansion occurs. The command executes with `shell=False` and no inherited stdin. Raw stdout and stderr go to separate files; ordinary logs remain logs. A single valid result envelope is indexed as described below. No generated draft, inferred score, or model prediction is represented as an observed result.
+
+### Automatic measurement index
+
+After a local run or import, inspect the additive evidence field of record.json.
+A local process may write the version 1 external result JSON specified below to
+the environment path ATLAS_RESULT_PATH. The runner hashes that file in the
+attempt directory. Otherwise it tries stdout as one complete result object.
+A malformed explicit result never falls back to stdout. Use a regular file.
+An indexed entry records measurements, primary metric, baselines, unit, split
+and source checksum. The enclosing record supplies experiment, run, synthetic
+flag, timing, mode, plan hash and any recorded inputs, seed and code version.
+Unavailable means no supported envelope. Failed outcomes remain excluded even
+when logs contain plausible scores. Do not promote a synthetic run to real data.
+Historical records without evidence remain readable and acquire no new assurance.
 
 ## Plan schema, version 1
 
@@ -143,7 +157,7 @@ This creates another view of the same observation, not an independent replicatio
 
 ## What validate-record establishes
 
-It rechecks the plan schema and frozen hash, record checksums, attempt identity and linkage, preserved artifact hashes, imported metrics/status and source hash, and incomplete attempts. It neither reparses local stdout into experimental measurements nor evaluates decision thresholds. Errors are reported without rewriting evidence.
+It rechecks the plan schema and frozen hash, record checksums, attempt identity and linkage, preserved artifact hashes, imported metrics/status and source hash, and incomplete attempts. For new records it also re-derives the evidence index from the preserved result. It never evaluates decision thresholds. Errors are reported without rewriting evidence.
 
 The records are ordinary local files, not a trusted append-only database. An owner able to edit both a record and its checksum, remove whole run directories, or rewrite all local history can defeat these checks. Independent storage, signed attestations, repository protections, execution isolation, an independent evaluator, and a review of leakage and implementation fidelity are separate capabilities. Do not advertise this helper as cryptographic proof of provenance, comprehensive tamper resistance, or scientific verification.
 

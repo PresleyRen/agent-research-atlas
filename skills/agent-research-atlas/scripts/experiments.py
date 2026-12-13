@@ -436,12 +436,48 @@ def new_attempt(project: Project, experiment_id: str, run_id: str,
     return directory, attempt
 
 
+def evidence_summary(directory: Path, record: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
+    """Derive a small, reproducible index. Never mine arbitrary log fragments."""
+    imported = record["kind"] == "import"
+    state = record["external_status"] if imported else record["status"]
+    if state != "succeeded":
+        return {"state": "excluded", "reason": state}
+    name = ("imported-result.json" if imported else
+            "result.json" if "result.json" in record["files"] else "stdout.txt")
+    if name not in record["files"]:
+        raise RecordError("Missing result artifact in successful attempt")
+    try:
+        data = read_bytes(directory / name)
+        result = validate_result(parse_json(data), plan)
+    except (RecordError, ValueError, RecursionError):
+        return {"state": "unavailable", "source": name, "reason": "no_valid_result_envelope"}
+    if result["status"] != "succeeded":
+        return {"state": "excluded", "source": name, "reason": result["status"]}
+    if digest(data) != record["files"][name]["sha256"]:
+        raise RecordError("Result changed during evidence capture")
+    return {"state": "indexed", "source": name, "sha256": digest(data),
+            "primary_metric": plan["primary_metric"], "baselines": plan["baselines"],
+            "experimental_unit": plan["experimental_unit"], "data_split": plan["data_split"],
+            "metrics": result["metrics"]}
+
+
 def finish_record(directory: Path, attempt: dict[str, Any], status: str,
                   files: list[str], **extra: Any) -> dict[str, Any]:
     manifest = {name: hash_file(directory / name) for name in files}
     record = {**attempt, "status": status, "finished_at": utc_now(),
               "attempt_sha256": hash_file(directory / "attempt.json")["sha256"],
               "files": manifest, "scientific_verdict": "not_assessed", **extra}
+    # Use the frozen version, even if the child changed plan.json during execution.
+    plan_path = directory.parent.parent / "plan.json"
+    try:
+        data = read_bytes(plan_path)
+        if digest(data) != attempt["plan_sha256"]:
+            raise RecordError("Changed plan")
+        plan = validate_plan(parse_json(data))
+    except (OSError, RecordError, ValueError, RecursionError):
+        record["evidence"] = {"state": "excluded", "reason": "plan_unavailable_or_changed"}
+    else:
+        record["evidence"] = evidence_summary(directory, record, plan)
     write_record(directory / "record.json", record)
     return record
 
@@ -506,6 +542,7 @@ def run_local(project: Project, experiment_id: str, run_id: str, *, authorized: 
             provenance["git"] = git_provenance(project)
             provenance["executable_resolved"] = shutil.which(argv[0])
             process = subprocess.Popen(argv, cwd=cwd, stdin=subprocess.DEVNULL,
+                                       env={**os.environ, "ATLAS_RESULT_PATH": str(directory / "result.json")},
                                        stdout=stdout, stderr=stderr, shell=False,
                                        start_new_session=(os.name == "posix"))
             try:
@@ -552,7 +589,15 @@ def run_local(project: Project, experiment_id: str, run_id: str, *, authorized: 
             stderr.flush()
             os.fsync(stdout.fileno())
             os.fsync(stderr.fileno())
-    return finish_record(directory, attempt, status, ["stdout.txt", "stderr.txt"],
+    files = ["stdout.txt", "stderr.txt"]
+    result_file = directory / "result.json"
+    if os.path.lexists(result_file):
+        if result_file.is_symlink() or not result_file.is_file():
+            status = "failed"
+            error = {"type": "ResultIntegrityError", "message": "Expected a regular result file"}
+        else:
+            files.append("result.json")
+    return finish_record(directory, attempt, status, files,
                          exit_code=exit_code, elapsed_seconds=time.monotonic() - started,
                          provenance=provenance, error=error)
 
@@ -642,6 +687,8 @@ def validate_records(project: Project, experiment_id: str, *, allow_incomplete: 
                 raise RecordError(f"Imported result differs from its source record: {directory.name}")
             if result["status"] != record.get("external_status"):
                 raise RecordError("Imported execution status changed")
+        if "evidence" in record and record["evidence"] != evidence_summary(directory, record, plan):
+            raise RecordError(f"Evidence differs from the recorded measurement: {directory.name}")
         summaries.append({"run_id": directory.name, "status": record.get("status"),
                           "synthetic": record["synthetic"]})
     if incomplete and not allow_incomplete:

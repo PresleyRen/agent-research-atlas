@@ -775,7 +775,7 @@
     {
       "id": "C16",
       "name": "来源溯源与数字核对 / Provenance and numbers",
-      "description": "原始记录/哈希/版本/导入；按JSON Pointer核对表格数字，区分缺失/不可解析/不匹配。",
+      "description": "完成时索引合规结果、保留版本与来源；按JSON Pointer核对表格数字，区分缺失/不可解析/不匹配。",
       "mode": "local code",
       "implementation": [
         {
@@ -792,6 +792,10 @@
         {
           "path": "scripts/retrieval_benchmark.py",
           "symbol": "load_beir"
+        },
+        {
+          "path": "scripts/experiments.py",
+          "symbol": "evidence_summary"
         }
       ],
       "tests": [
@@ -813,6 +817,11 @@
         {
           "path": "tests/test_retrieval_benchmark.py",
           "symbol": "RetrievalTests.test_metrics_correct_for_partial_relevance",
+          "kind": "unit"
+        },
+        {
+          "path": "tests/test_experiments.py",
+          "symbol": "ExperimentRecordTests.test_capture_and_revalidate",
           "kind": "unit"
         }
       ],

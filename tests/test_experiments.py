@@ -71,11 +71,51 @@ class ExperimentRecordTests(unittest.TestCase):
         self.assertIn("examples/tiny_agent_experiment.py", result["provenance"]["declared_inputs"])
         self.assertEqual(self.call("validate-record", "test-fixture")["status"], "integrity_checked")
 
+    def test_capture_and_revalidate(self):
+        self.prepare()
+        result = self.run_fixture()
+        evidence = result["evidence"]
+        self.assertEqual(evidence["state"], "indexed")
+        self.assertEqual(evidence["source"], "stdout.txt")
+        self.assertEqual(evidence["metrics"]["accuracy"], 1.0)
+        self.assertEqual(evidence["data_split"], self.plan["data_split"])
+        record = self.directory / "runs/run-one/record.json"
+        imported = self.call("import-result", "test-fixture", "--run-id", "copy",
+                             "--file", str(record.parent/"stdout.txt"), "--origin", "synthetic")
+        self.assertEqual(imported["evidence"]["source"], "imported-result.json")
+        result["evidence"]["metrics"]["accuracy"] = 0
+        record.write_bytes(EXPERIMENTS.json_bytes(result))
+        record.with_suffix(".json.sha256").write_text(EXPERIMENTS.digest(record.read_bytes()))
+        with self.assertRaisesRegex(EXPERIMENTS.RecordError, "Evidence differs"):
+            EXPERIMENTS.validate_records(EXPERIMENTS.Project(self.root), "test-fixture")
+
+    def test_explicit_output_and_legacy_logs(self):
+        payload = dict(schema_version=1, status="succeeded", synthetic=True,
+                       elapsed_seconds=0, metrics={"accuracy": 0.85}, notes="synthetic")
+        code = ("import os, pathlib; print('progress'); "
+                "pathlib.Path(os.environ['ATLAS_RESULT_PATH']).write_text(" +
+                repr(json.dumps(payload)) + ")")
+        self.plan["command"]["argv"] = [sys.executable, "-c", code]
+        self.prepare()
+        record = self.run_fixture()
+        self.assertEqual(record["evidence"]["source"], "result.json")
+        self.assertEqual(record["evidence"]["metrics"], {"accuracy": .85})
+        self.call("validate-record","test-fixture")
+
+    def test_plain_stdout_remains_a_log(self):
+        self.plan["command"]["argv"] = [sys.executable, "-c", "print('score 0.97')"]
+        self.prepare()
+        record = self.run_fixture()
+        self.assertEqual(record["status"], "succeeded")
+        self.assertEqual(record["evidence"]["state"], "unavailable")
+        self.call("validate-record", "test-fixture")
+
     def test_nonzero_exit_and_stderr_are_retained(self):
         self.prepare("fail")
         result = self.run_fixture(expected=4)
         run = self.directory / "runs/run-one"
         self.assertEqual((result["status"], result["exit_code"]), ("failed", 7))
+        self.assertEqual(result["evidence"]["state"], "excluded")
         self.assertIn("SYNTHETIC", (run / "stdout.txt").read_text())
         self.assertIn("preserve this stderr", (run / "stderr.txt").read_text())
         self.assertEqual(self.call("validate-record", "test-fixture")["runs"][0]["status"], "failed")

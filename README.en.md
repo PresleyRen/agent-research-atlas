@@ -81,7 +81,7 @@ The host executes research protocols on the actual materials; local scripts main
 | C13 · Discriminating experiments | Plan simple/strong baselines, ablations, matched information/budgets, units, splits, metrics and outcome interpretations. |
 | C14 · Frozen plans and amendments | Freeze prospective plans and declared input hashes; allow declared candidate changes while tracking evaluator/data drift. |
 | C15 · Bounded experiment execution | Run authorized local commands with recorded reservations; preserve failures, timeouts, cancellations and raw output; import external results. |
-| C16 · Provenance and numerical checks | Retain origins, versions, hashes and logs; check numerical JSON fields, locators, tolerances and exact large integers. |
+| C16 · Provenance and numerical checks | Index structured results on completion. Preserve provenance and check numerical JSON fields, tolerances and exact large integers. |
 | C17 · Statistical design | Define estimands and independent units before choosing power, minimum effect, precision, equivalence/noninferiority or sequential analysis. |
 | C18 · Results to claims | Bound conclusions to the actual findings; distinguish implementation, measurement and mechanism issues and retain unresolved interpretations. |
 | C19 · Independent critique | Separate proposal and review contexts when available; challenge candidates using actual sources and rival explanations. |

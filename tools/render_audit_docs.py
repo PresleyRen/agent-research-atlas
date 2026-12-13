@@ -34,10 +34,12 @@ def main():
         "File counts describe inspected texts, not independent scientific studies. Images, upstream runtime scripts, external case-study papers and entire repositories are not implicitly included. Source review and adapted task behavior are different from an upstream end-to-end run or a scientific effectiveness benchmark.", "",
         "- [26 original-method skill review](docs/method-source-audit.md)",
         "- [39 tool/system/RE/HF entries](docs/tool-source-audit.md)",
-        "- [12 Supervisor skills: files, decisions and attribution](docs/supervisor-source-audit.md)",\n        "- [4 supervision-loop additions: gap, citation, mentor and adaptive loop](docs/supervision-source-audit.md)",
+        "- [12 Supervisor skills: files, decisions and attribution](docs/supervisor-source-audit.md)",
+        "- [4 supervision-loop additions: gap, citation, mentor and adaptive loop](docs/supervision-source-audit.md)",
         "- [Feature/complement/conflict index](docs/coverage-audit.md)",
         "- [Maintained registry](skills/agent-research-atlas/assets/capability-registry.json)",
-        "- [Validation records](docs/validation.md)", "",
+        "- [Validation records](docs/validation.md)",
+        "- [v1.3 real-paper and real-dataset execution receipts](docs/v1.3-validation.md)", "",
         "## License scope", "",
         "Atlas core code/original protocols use MIT. Three Supervisor-derived workbenches and five templates carry CC BY-NC-SA 4.0, with source attribution and substantial changes identified in [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). Upstream SKILL bodies, the full handbook, images and drawing runtime are not bundled. Optional services keep their own terms.", "",
         "## Every source / 逐项索引", "",
@@ -51,7 +53,7 @@ def main():
     lines = ["# Coverage, complements and conflict decisions / 覆盖与互补审计", "",
              f"Audit: **{registry['audit_date']} · v{registry['version']}**. {overview}.", "",
              "## Scope and status", "",
-             "每个列出的来源特色均映射到采用状态、能力、互补来源、剩余边界与补法。来源读取细节见 [SOURCES](../SOURCES.md)；Supervisor 的完整文本审查、冲突依据与改编范围见 [专门说明](supervisor-source-audit.md)；v1.2 导师闭环新增来源见 [supervision source audit](supervision-source-audit.md)。已执行的行为见 [验证总表](validation.md) 和 [Supervisor任务记录](supervisor-validation.md)。", "",
+             "每个列出的来源特色均映射到采用状态、能力、互补来源、剩余边界与补法。来源读取细节见 [SOURCES](../SOURCES.md)；Supervisor 的完整文本审查、冲突依据与改编范围见 [专门说明](supervisor-source-audit.md)；v1.2 导师闭环新增来源见 [supervision source audit](supervision-source-audit.md)。已执行的行为见 [验证总表](validation.md)、[v1.3 真实论文与 SciFact 端到端验证](v1.3-validation.md) 和 [Supervisor任务记录](supervisor-validation.md)。", "",
              "| Status | Features | Meaning |", "|---|---:|---|"]
     for status in ["implemented", "protocol", "optional", "reference", "deferred", "rejected"]:
         lines.append(f"| `{status}` | {counts[status]} | {cell(registry['audit_scope']['status_meanings'][status])} |")

@@ -1,6 +1,6 @@
 # Sources and design attribution / 来源与设计归因
 
-Audit: **2026-10-23 · v1.3.0**. **81 sources · 312 features · 32 capabilities · 32 conflict contracts**.
+Audit: **2026-10-24 · v1.3.1**. **81 sources · 312 features · 32 capabilities · 32 conflict contracts**.
 
 ## Reading scope / 阅读范围
 
