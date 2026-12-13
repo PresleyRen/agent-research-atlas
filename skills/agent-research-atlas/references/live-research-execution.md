@@ -91,7 +91,7 @@ From an existing project directory, use `--root PROJECT` and these subcommands:
 - `decide`: persist the gate, including measurement repair and literature follow-up.
 - `experiment --data-dir DATA`: execute the supported frozen BM25 title-weight pilot only after PROCEED and matching data hashes.
 - `search-more --topic TOPIC`: execute a new bounded public metadata search after SEARCH_MORE; bind its receipt to the next proposal.
-- `status`: revalidate event-chain and referenced evidence hashes before showing history.
+- `status`: revalidate event-chain and referenced evidence hashes before showing history. An empty status creates no session directory. Inspect partial files before starting a run when there are no events.
 
 Review records identify `role`, `reviewer_id`, `proposal_id`, `packet_sha256`, `finding`, `evidence_locator`, `evidence_paths`, `severity`, and any `failure_type`/`resolved`. Distinct reviewer IDs prevent accidental self-review; the host must actually use independent contexts and record their provenance. IDs alone do not prove scientific independence.
 

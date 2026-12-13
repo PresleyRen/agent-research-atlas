@@ -1,6 +1,7 @@
 import copy
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -9,6 +10,23 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'skills/agent-research-atlas/scripts'))
 import research_session as s
 import research_cycle as c
+
+class EmptySessionTests(unittest.TestCase):
+    def test_status_is_read_only_and_rejects_a_file_as_session(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            command = [sys.executable, s.__file__, '--root', td, 'status']
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)['events'], [])
+            self.assertEqual(list(root.iterdir()), [])
+            (root / 'research-atlas').mkdir()
+            conflict = root / 'research-atlas/session'
+            conflict.write_text('existing file')
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(conflict.read_text(), 'existing file')
+
 
 class SessionTests(unittest.TestCase):
     def setUp(self):

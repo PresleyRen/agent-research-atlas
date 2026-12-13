@@ -17,7 +17,8 @@ class Session:
     def __init__(self, root):
         self.root = c.safe_root(root)
         self.directory = c.within(self.root, 'research-atlas/session')
-        self.directory.mkdir(parents=True, exist_ok=True)
+        if self.directory.exists() and not self.directory.is_dir():
+            raise c.ResearchError('session path must be a directory')
 
     def events(self):
         result = []
@@ -76,7 +77,7 @@ class Session:
         folder=c.within(self.root,relative)
         if folder.exists():
             raise c.ResearchError('partial discovery exists; preserve failure and inspect before retry')
-        folder.mkdir()
+        folder.mkdir(parents=True)
         outputs=[]
         try:
             search=c.crossref_query(topic,limit=12)
@@ -288,15 +289,20 @@ def main(argv=None):
     p=sub.add_parser('review');p.add_argument('--file',required=True)
     sub.add_parser('decide');sub.add_parser('status')
     p=sub.add_parser('experiment');p.add_argument('--data-dir',required=True)
-    args=parser.parse_args(argv); session=Session(args.root)
+    args=parser.parse_args(argv)
     try:
+        session=Session(args.root)
         if args.command=='search-more':result=session.search_more(args.topic)
         elif args.command=='discover':result=session.discover(args.topic,args.paper_urls)
         elif args.command=='prepare': result=session.prepare(args.proposal,args.evidence,args.scientist_id)
         elif args.command=='review': result=session.submit_review(args.file)
         elif args.command=='decide':result=session.decide()
         elif args.command=='experiment':result=session.experiment(args.data_dir)
-        else: result={'events':session.events(),'next_action':'Resume from the last immutable event; reviews are host supplied.'}
+        else:
+            events = session.events()
+            action = ('Resume from the last immutable event; reviews are host supplied.'
+                      if events else 'No recorded events. Check the project and any partial artifacts before starting.')
+            result = {'events': events, 'next_action': action}
         print(json.dumps(result,indent=2,ensure_ascii=False))
         return 0
     except (c.ResearchError,benchmark.BenchmarkError) as exc:
